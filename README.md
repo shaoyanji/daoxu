@@ -77,3 +77,5 @@ chapter numerals are decorative; the English verse is the text.
 ## Licence
 
 MIT for the code. The verse is free to quote.
+
+Live at <https://daoxu-gold.vercel.app>.
