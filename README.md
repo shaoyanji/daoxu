@@ -52,7 +52,7 @@ vermilion seal, the verse, and a title in English and Chinese.
 
 ```sh
 npm install
-npm run dev          # http://127.0.0.1:3007 — Elysia on Node via @elysiajs/node
+npm run dev          # http://127.0.0.1:3007 — tsx (resolves the .js import specifiers) with @elysiajs/node
 npm run embed        # regenerate src/embedded.ts after editing public/*
 ```
 
