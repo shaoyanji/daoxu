@@ -163,6 +163,7 @@ export function renderPage(): string {
           <a href="/api/chapters">read the JSON</a>
           <a href="/api/chapters/82">chapter 82 as JSON</a>
           <a href="/api/books">the three books</a>
+          <a href="https://github.com/shaoyanji/daoxu">source on GitHub</a>
           <a href="#" id="random">open at random</a>
         </div>
         <p class="fine">Typeset in Cormorant Garamond, Noto Serif SC and Ma Shan Zheng. Drawn in the browser with canvas. Served by Elysia on Vercel.</p>

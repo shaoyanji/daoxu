@@ -1,5 +1,9 @@
 # 道續 · DAOXU
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fshaoyanji%2Fdaoxu)
+
+Source: <https://github.com/shaoyanji/daoxu> · Live: <https://daoxu-gold.vercel.app> · Every push to `main` builds and deploys on Vercel.
+
 A second volume of the Dao De Jing — twenty-four chapters, 82 to 105, written in
 2026 and drawn in the browser.
 
