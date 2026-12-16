@@ -1,5 +1,5 @@
 import { Elysia, t } from "elysia";
-import { BOOK, CHAPTERS, COLOPHON, PROLOGUE } from "./content.js";
+import { BOOK, BOOKS, CHAPTERS, COLOPHON, PROLOGUE } from "./content.js";
 import { CSS, JS, OG } from "./embedded.js";
 import { renderPage } from "./page.js";
 
@@ -36,12 +36,18 @@ const app = new Elysia({ name: "daoxu" })
 
   .get("/api", () => ({
     name: "daoxu",
-    description: "Chapters 82–86 of the Dao De Jing, continued.",
-    endpoints: ["/api/chapters", "/api/chapters/:n", "/api/random", "/api/health"],
+    description: "Chapters 82–105 of the Dao De Jing, continued in three books.",
+    endpoints: ["/api/books", "/api/chapters", "/api/chapters/:n", "/api/random", "/api/colophon", "/api/health"],
+  }))
+
+  .get("/api/books", () => ({
+    book: { title: BOOK.title, latin: BOOK.latin, subtitle: BOOK.subtitle, chapters: BOOK.chapters },
+    books: BOOKS,
   }))
 
   .get("/api/chapters", () => ({
     book: { title: BOOK.title, latin: BOOK.latin, subtitle: BOOK.subtitle, chapters: BOOK.chapters },
+    books: BOOKS,
     chapters: CHAPTERS,
   }))
 
@@ -51,17 +57,17 @@ const app = new Elysia({ name: "daoxu" })
       const chapter = CHAPTERS.find((c) => c.n === params.n);
       if (!chapter) {
         set.status = 404;
-        return { error: "no such chapter", chapter: params.n, range: [82, 86] };
+        return { error: "no such chapter", chapter: params.n, range: [82, 105] };
       }
       return chapter;
     },
-    { params: t.Object({ n: t.Numeric({ minimum: 82, maximum: 86 }) }) }
+    { params: t.Object({ n: t.Numeric({ minimum: 82, maximum: 105 }) }) }
   )
 
   .get("/api/random", () => CHAPTERS[Math.floor(Math.random() * CHAPTERS.length)])
 
   .get("/api/colophon", () => ({ prologue: PROLOGUE, colophon: COLOPHON }))
 
-  .get("/api/health", () => ({ ok: true, chapters: CHAPTERS.length }));
+  .get("/api/health", () => ({ ok: true, chapters: CHAPTERS.length, books: BOOKS.length }));
 
 export default app;

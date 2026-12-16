@@ -1,151 +1,505 @@
-// Chapters 82–86 of the Dao De Jing, continued.
-// Each chapter carries the English verse, a four-character Chinese seal, and the
-// palette/scene that the browser draws behind it.
+// 道續 — DAOXU
+// A second volume in the manner of the Dao De Jing: twenty-four chapters,
+// 82 to 105, arranged in three books. The text is new; the cadence is old.
 
 export type Chapter = {
   n: number;
   cn: string; // Chinese numeral
-  cnTitle: string; // Chinese keyword
+  cnTitle: string; // the chapter's title character (also the glyph when scene is glyph)
   title: string;
-  seal: string; // four-character seal phrase
+  seal: string; // four-character seal
   sealEn: string;
-  scene: "tools" | "images" | "news" | "names" | "rest";
+  scene: string;
+  glyph?: string;
   accent: string;
+  book: 1 | 2 | 3;
   stanzas: string[][];
+};
+
+export type Book = {
+  id: 1 | 2 | 3;
+  cn: string;
+  ordinal: string;
+  name: string;
+  gloss: string;
+  range: string;
+  first: number;
+  last: number;
 };
 
 export const BOOK = {
   title: "道續",
   latin: "DAOXU",
-  subtitle: "Five chapters the Tao Te Ching never wrote",
-  range: "八十二 — 八十六",
-  chapters: 5,
+  subtitle: "Twenty-four chapters the Tao Te Ching never wrote",
+  range: "八十二 — 一百零五",
+  chapters: 24,
 };
 
-export const CHAPTER_LIST = [
+export const BOOKS: Book[] = [
+  {
+    id: 1,
+    cn: "處",
+    ordinal: "上卷",
+    name: "The Place",
+    gloss: "where the sage stands",
+    range: "八十二 — 八十九",
+    first: 82,
+    last: 89,
+  },
+  {
+    id: 2,
+    cn: "行",
+    ordinal: "中卷",
+    name: "The Course",
+    gloss: "how the sage moves among things",
+    range: "九十 — 九十七",
+    first: 90,
+    last: 97,
+  },
+  {
+    id: 3,
+    cn: "歸",
+    ordinal: "下卷",
+    name: "The Return",
+    gloss: "what the sage comes back to",
+    range: "九十八 — 一百零五",
+    first: 98,
+    last: 105,
+  },
+];
+
+const LIST: Chapter[] = [
+  /* ---------------------------------------------------------- 上卷 · 處 */
   {
     n: 82,
     cn: "八十二",
-    cnTitle: "器",
-    title: "Tools",
-    seal: "善器不言",
-    sealEn: "A good tool does not speak",
-    scene: "tools",
+    cnTitle: "下",
+    title: "Low",
+    seal: "水不爭高",
+    sealEn: "Water does not strive to be high",
+    scene: "water",
     accent: "#7fa99b",
+    book: 1,
     stanzas: [
-      [
-        "A good tool is not proud.",
-        "It does not say what it is doing;",
-        "the workman trusts the bench, and the bench returns him to his hands.",
-      ],
-      [
-        "When the tool begins to praise itself,",
-        "the work has already left the hand.",
-      ],
-      ["The river does not know it turns the mill."],
+      ["All water agrees about the lowest place.", "It does not quarrel with the valley; it becomes the valley."],
+      ["The great rivers are praised for their width;", "their mouths are sand."],
+      ["The sage takes the seat that no one has taken,", "and from there he sees the whole room."],
+      ["He who climbs the highest beam is the first the wind finds.", "The low place is not a fall.", "It is a place to stand."],
     ],
   },
   {
     n: 83,
     cn: "八十三",
-    cnTitle: "象",
-    title: "Images",
-    seal: "萬象非一",
-    sealEn: "Ten thousand images, not one of them",
-    scene: "images",
-    accent: "#9fb3c8",
+    cnTitle: "無用",
+    title: "Of No Use",
+    seal: "不材得壽",
+    sealEn: "Unfit for the axe, it keeps its years",
+    scene: "tree",
+    accent: "#8fae7c",
+    book: 1,
     stanzas: [
-      [
-        "Of ten thousand images, every one is true",
-        "and not one of them is the thing.",
-      ],
-      [
-        "The one who lives among mirrors",
-        "sees his own back and calls it the world.",
-      ],
-      ["Set the screen down.", "The room is larger than it was."],
+      ["The carpenter passed the gnarled tree and left it standing.", "It gave no straight beam; it was good for nothing."],
+      ["It grew old where the axe had no work."],
+      ["The well-shaped pine is cut for a roof;", "the crooked oak keeps the hill."],
+      ["Those who are useful are used and spent.", "Therefore the sage, having given up being useful,", "is not used up."],
     ],
   },
   {
     n: 84,
     cn: "八十四",
-    cnTitle: "聞",
-    title: "News",
-    seal: "信先於穫",
-    sealEn: "The tidings come before the harvest",
-    scene: "news",
-    accent: "#cf4a32",
+    cnTitle: "缺",
+    title: "The Gap",
+    seal: "留缺以待",
+    sealEn: "Leave a gap to receive",
+    scene: "mirror-gap",
+    accent: "#a9b8c6",
+    book: 1,
     stanzas: [
-      [
-        "News of the harvest arrives before the harvest.",
-        "The ruler who eats the news is hungry by noon.",
-      ],
-      [
-        "Wisdom is slow because it has to carry something;",
-        "haste is quick because it carries nothing.",
-      ],
-      [
-        "The messenger who runs arrives before the word is ready.",
-        "Better to arrive late and have enough",
-        "than to arrive early and have to go back.",
-      ],
+      ["A wall that closes itself is already a ruin;", "a wall with a gate stands."],
+      ["Leave the bowl a little empty;", "the soup must have somewhere to move."],
+      ["The moon has a gap every month and is not less a moon."],
+      ["A thing whole in every part has nothing left to become."],
+      ["The sage leaves his work unfinished by a hand's breadth,", "and the hand that finishes it is the Tao's."],
     ],
   },
   {
     n: 85,
     cn: "八十五",
-    cnTitle: "名",
-    title: "Names",
-    seal: "名者柄也",
-    sealEn: "A name is a handle",
-    scene: "names",
-    accent: "#c9a35e",
+    cnTitle: "客",
+    title: "The Guest",
+    seal: "天地之客",
+    sealEn: "A guest of heaven and earth",
+    scene: "dust",
+    accent: "#b9a98a",
+    book: 1,
     stanzas: [
-      [
-        "The great way is not named;",
-        "the named thing is a handle, not the pot.",
-      ],
-      [
-        "Call a man a hero, and he will spend the rest of his days",
-        "proving he was not lying.",
-      ],
-      ["Name the sea, and you have lost the water."],
+      ["We are guests in this house, and the house is not ours."],
+      ["The guest hangs no picture of himself on another man's wall.", "He takes what is put before him and does not weigh the portion."],
+      ["The sage takes nothing with him;", "therefore he is welcome in every house."],
+      ["A guest who leaves a mark is not invited again."],
     ],
   },
   {
     n: 86,
     cn: "八十六",
-    cnTitle: "息",
-    title: "Rest",
-    seal: "不息不倦",
-    sealEn: "It does not rest, and is not tired",
-    scene: "rest",
-    accent: "#d8c9a3",
+    cnTitle: "後",
+    title: "The Last",
+    seal: "後者得之",
+    sealEn: "The one behind receives it",
+    scene: "streaks",
+    accent: "#c9a35e",
+    book: 1,
     stanzas: [
-      [
-        "Water does not rest, yet it is never tired:",
-        "it is not trying to arrive.",
-        "Fire tries to arrive, and is extinguished.",
-      ],
-      [
-        "The sage sits down in the middle of his work.",
-        "By the time he rises, half of it has finished without him.",
-      ],
+      ["The flower goes first and the seed last;", "the seed is what is kept."],
+      ["The sage does not press to the front, and the front comes to him."],
+      ["He who arrives first has only the empty room to look at.", "The last to speak has heard every word;", "the last to move has seen where the ground gives way."],
+      ["The sage walks behind the procession;", "from behind he finds the road."],
     ],
   },
-] satisfies Chapter[];
+  {
+    n: 87,
+    cn: "八十七",
+    cnTitle: "靜",
+    title: "The Still",
+    seal: "水靜見影",
+    sealEn: "Still water shows the shadow",
+    scene: "pond",
+    accent: "#86a7b6",
+    book: 1,
+    stanzas: [
+      ["The pond does not hurry to its shore."],
+      ["When the wind stops, the mountain looks in", "and sees its own quiet."],
+      ["The sage is still before the day begins,", "and the day is not disordered."],
+      ["Noise is how the small things ask to be heard;", "quiet is how the great things are."],
+    ],
+  },
+  {
+    n: 88,
+    cn: "八十八",
+    cnTitle: "遲",
+    title: "The Late",
+    seal: "根深後發",
+    sealEn: "A deep root blooms late",
+    scene: "dust-fall",
+    accent: "#c7a27d",
+    book: 1,
+    stanzas: [
+      ["The slow root finds the deep water;", "the quick root dries in the sun."],
+      ["The peach that ripens first is eaten first;", "the late plum keeps its stone."],
+      ["The sage is late to speak, and the speech is shorter for it.", "He is late to move, and the movement is not wasted."],
+      ["The late man is not behind the season;", "he is behind the noise."],
+    ],
+  },
+  {
+    n: 89,
+    cn: "八十九",
+    cnTitle: "影",
+    title: "The Shadow",
+    seal: "形直影正",
+    sealEn: "A straight form, a straight shadow",
+    scene: "glyph",
+    glyph: "影",
+    accent: "#9a9ab0",
+    book: 1,
+    stanzas: [
+      ["The shadow follows the man a pace behind, asking nothing."],
+      ["Run from your shadow and it keeps your pace;", "walk, and it rests at your heels."],
+      ["The sage does not follow praise;", "so praise does not own him."],
+      ["He walks on the sunny side and lets the shadow fall where it may.", "A straight form casts a straight shadow."],
+    ],
+  },
 
-export const CHAPTERS: Chapter[] = CHAPTER_LIST as unknown as Chapter[];
+  /* ---------------------------------------------------------- 中卷 · 行 */
+  {
+    n: 90,
+    cn: "九十",
+    cnTitle: "器",
+    title: "Tools",
+    seal: "善器不言",
+    sealEn: "A good tool does not speak",
+    scene: "water-wheel",
+    accent: "#7fa99b",
+    book: 2,
+    stanzas: [
+      ["A good tool is not proud.", "It does not say what it is doing;", "the workman trusts the bench, and the bench returns what it is asked for."],
+      ["When the tool begins to speak its own praise,", "the work has already left the hand."],
+      ["The river does not know it turns the mill."],
+    ],
+  },
+  {
+    n: 91,
+    cn: "九十一",
+    cnTitle: "刃",
+    title: "The Blade",
+    seal: "藏鋒不試",
+    sealEn: "The edge is kept, not tried",
+    scene: "glyph",
+    glyph: "刃",
+    accent: "#d0d2d6",
+    book: 2,
+    stanzas: [
+      ["The blade is kept in its sheath —", "not from fear of the hand, but from regard for the edge."],
+      ["The knife that is used twice is not twice as sharp."],
+      ["A word once spoken is a blade without a sheath."],
+      ["The sage carries an edge and shows a blunt face.", "Therefore he is not cut, and his house sleeps at night."],
+    ],
+  },
+  {
+    n: 92,
+    cn: "九十二",
+    cnTitle: "網",
+    title: "The Net",
+    seal: "疏綱不漏",
+    sealEn: "A wide mesh, nothing lost",
+    scene: "glyph",
+    glyph: "網",
+    accent: "#b08a6a",
+    book: 2,
+    stanzas: [
+      ["A net with a hole the size of a fish is a law that is kept;", "a net without holes is a law that is broken."],
+      ["The rule that catches everything catches nothing.", "He who would catch every rat will find the granary empty."],
+      ["The sage governs with enough rule to mend the fence,", "and no rule about the wind."],
+    ],
+  },
+  {
+    n: 93,
+    cn: "九十三",
+    cnTitle: "聞",
+    title: "Tidings",
+    seal: "信先於穫",
+    sealEn: "The tidings come before the harvest",
+    scene: "streaks",
+    accent: "#cf4a32",
+    book: 2,
+    stanzas: [
+      ["Tidings of the harvest arrive before the harvest.", "The prince who feeds on tidings is hungry by noon."],
+      ["Wisdom is slow because it has to carry something;", "haste is quick because it carries nothing."],
+      ["The messenger who runs arrives before the word is ready.", "Better to arrive late and have enough", "than to arrive early and have to go back."],
+    ],
+  },
+  {
+    n: 94,
+    cn: "九十四",
+    cnTitle: "名",
+    title: "Names",
+    seal: "名者柄也",
+    sealEn: "A name is a handle",
+    scene: "glyph",
+    glyph: "名",
+    accent: "#c9a35e",
+    book: 2,
+    stanzas: [
+      ["The great way is not named;", "the named thing is a handle, not the pot."],
+      ["Call a man a hero, and he will spend the rest of his days", "proving he was not lying."],
+      ["Name the sea, and you have lost the water."],
+    ],
+  },
+  {
+    n: 95,
+    cn: "九十五",
+    cnTitle: "誓",
+    title: "The Oath",
+    seal: "信不在誓",
+    sealEn: "Trust is not in the swearing",
+    scene: "glyph",
+    glyph: "誓",
+    accent: "#b08d67",
+    book: 2,
+    stanzas: [
+      ["An oath is a bridge made of words;", "the river is still under it."],
+      ["Men swear by what they fear, and trust by what they do not say."],
+      ["The bond that needs a witness has already been broken once."],
+      ["The sage does not swear;", "his word is a thing he can carry."],
+    ],
+  },
+  {
+    n: 96,
+    cn: "九十六",
+    cnTitle: "債",
+    title: "The Debt",
+    seal: "施而不記",
+    sealEn: "Give, and do not record it",
+    scene: "glyph",
+    glyph: "債",
+    accent: "#a58b6f",
+    book: 2,
+    stanzas: [
+      ["The sage remembers what he owes", "and forgets what he is owed."],
+      ["A debt paid in full is finished;", "a debt forgiven is a thread between houses."],
+      ["He who borrows walks lightly;", "he who lends sleeps with one eye open."],
+      ["The rich man counts what is owed him;", "the sage counts what he has given."],
+    ],
+  },
+  {
+    n: 97,
+    cn: "九十七",
+    cnTitle: "鄰",
+    title: "The Neighbour",
+    seal: "近而不犯",
+    sealEn: "Near, and not intruding",
+    scene: "glyph",
+    glyph: "鄰",
+    accent: "#9fb08a",
+    book: 2,
+    stanzas: [
+      ["The best neighbour is the one you forget you have."],
+      ["A fence built too high makes a wall that faces a stranger."],
+      ["The sage shares the well and leaves the path to it open."],
+      ["Two villages that trade salt", "do not sleep with sentries at the gate."],
+    ],
+  },
+
+  /* ---------------------------------------------------------- 下卷 · 歸 */
+  {
+    n: 98,
+    cn: "九十八",
+    cnTitle: "種",
+    title: "The Seed",
+    seal: "種而不望",
+    sealEn: "It sows, and does not stare",
+    scene: "tree",
+    accent: "#8fae7c",
+    book: 3,
+    stanzas: [
+      ["The seed is buried before it is a tree."],
+      ["A seed kept on the shelf is a seed that is spent."],
+      ["The sage does not count the fruit;", "he returns to the seed."],
+      ["The tree has many branches and one root;", "the sage is content with the root."],
+    ],
+  },
+  {
+    n: 99,
+    cn: "九十九",
+    cnTitle: "寒",
+    title: "Winter",
+    seal: "冰下流水",
+    sealEn: "Water running under the ice",
+    scene: "ridge-frost",
+    accent: "#9cc2d4",
+    book: 3,
+    stanzas: [
+      ["The cold is not the enemy of the ground;", "it is its rest."],
+      ["The tree does not work in winter;", "the branches are the tree's silence."],
+      ["Water goes on under the ice, without a witness."],
+      ["The sage accepts the frost", "and keeps his root in the ground."],
+    ],
+  },
+  {
+    n: 100,
+    cn: "一百",
+    cnTitle: "火",
+    title: "Fire",
+    seal: "火食其薪",
+    sealEn: "The fire eats its own wood",
+    scene: "embers",
+    accent: "#e0623c",
+    book: 3,
+    stanzas: [
+      ["The fire is not proud of its light;", "it burns what it is given."],
+      ["A torch carried against the wind eats itself;", "a hearth fire keeps the house."],
+      ["The flame fed too much smokes;", "the flame given enough is clear."],
+      ["What the fire turns to ash, the rain turns to grass.", "The sage does not blaze; he is the oil, not the flame."],
+    ],
+  },
+  {
+    n: 101,
+    cn: "一百零一",
+    cnTitle: "山",
+    title: "The Mountain",
+    seal: "山不爭高",
+    sealEn: "The mountain does not strive to be tall",
+    scene: "ridge",
+    accent: "#9aa7b0",
+    book: 3,
+    stanzas: [
+      ["The mountain does not raise itself;", "the earth lifts it."],
+      ["It looks down only by being high, which it did not do."],
+      ["The valley answers the mountain,", "and the answer is the mountain's own voice."],
+      ["The sage stands as the mountain stands:", "low at the root, slow to be tall."],
+    ],
+  },
+  {
+    n: 102,
+    cn: "一百零二",
+    cnTitle: "鏡",
+    title: "The Mirror",
+    seal: "照物不藏",
+    sealEn: "It reflects and keeps nothing",
+    scene: "mirror",
+    accent: "#9fb3c8",
+    book: 3,
+    stanzas: [
+      ["The mirror does not choose what it sees;", "that is why it sees well."],
+      ["It keeps nothing of the face it shows,", "and is not left empty by the leaving."],
+      ["Dust on the mirror belongs to the mirror;", "the face is the face."],
+      ["The sage is a mirror with a crack in it,", "and the crack does not lie."],
+    ],
+  },
+  {
+    n: 103,
+    cn: "一百零三",
+    cnTitle: "塵",
+    title: "The Dust",
+    seal: "塵土不避",
+    sealEn: "It does not avoid the dust",
+    scene: "dust",
+    accent: "#b3a794",
+    book: 3,
+    stanzas: [
+      ["The sage sits down among the dust", "and does not sweep it into another man's house."],
+      ["The wind that lifts the dust is not better than the dust."],
+      ["Do not ask the road to be clean;", "ask the feet to be willing."],
+      ["Honour and mud are both water from the sky,", "and fall where they fall."],
+    ],
+  },
+  {
+    n: 104,
+    cn: "一百零四",
+    cnTitle: "施",
+    title: "The Giver",
+    seal: "施而忘之",
+    sealEn: "Give, and forget the giving",
+    scene: "pond",
+    accent: "#86a7b6",
+    book: 3,
+    stanzas: [
+      ["The hand that gives is emptied;", "the hand that keeps is emptied more slowly, by time."],
+      ["The sage gives what is not his:", "morning, a seat, the last cup."],
+      ["He who gives from the top of the heap feeds the fire;", "he who gives from the bottom feeds the root."],
+      ["The rich man's gift is remembered;", "the sage's gift is used and forgotten."],
+    ],
+  },
+  {
+    n: 105,
+    cn: "一百零五",
+    cnTitle: "暗",
+    title: "The Dark",
+    seal: "幽中有光",
+    sealEn: "In the dark place, a light",
+    scene: "glyph",
+    glyph: "暗",
+    accent: "#7f8ea6",
+    book: 3,
+    stanzas: [
+      ["The brightest room casts the darkest shadow;", "so the sage keeps a corner unlit."],
+      ["What is not seen is not lost, only unrecorded."],
+      ["The Way does not turn its face to the sun;", "it is the dark that holds the light."],
+      ["Return to the dark, and the eyes grow quiet.", "Here the book closes, and the Way goes on unlettered."],
+    ],
+  },
+];
+
+export const CHAPTERS: Chapter[] = LIST;
 
 export const PROLOGUE = [
   "Eighty-one chapters end with a sentence",
   "that has no answer.",
-  "We add five.",
-  "Not because the book was unfinished,",
-  "but because the reader was.",
+  "We add twenty-four:",
+  "three books, one for the place,",
+  "one for the road, one for the return.",
 ];
 
 export const COLOPHON = [
-  "Chapters eighty-two to eighty-six were written in 2026, in the cadence of the received book, by an AI called Hermes — and set here as a wager: that a text which ends in silence can always be continued, and should not be.",
+  "Chapters eighty-two to one hundred and five were written in 2026, in the cadence of the received book, by an AI called Hermes. They are not ancient, and the page does not pretend otherwise: an appendix to a book that already ended well, in three books — where to stand, how to move, what to come back to.",
   "“The Tao that can be told is not the eternal Tao.” — chapter one.",
 ];
